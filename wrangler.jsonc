@@ -1,0 +1,16 @@
+{
+  "name": "safelonize",
+  "main": "src/worker.ts",
+  "compatibility_date": "2024-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SAFELONIZE_KV",
+      "id": "4e10111b75c04b05b377560fb240f7b3"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-base: #FFF5F8;
+    --color-bg-card: #FFFFFF;
+    --color-text-main: #5B3A52;
+    --color-accent-pink: #C82B67;
+    --color-accent-pink-soft: #FF8FB8;
+    --color-accent-blue: #A8D4F7;
+    --color-accent-lavender: #E6D9FF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Noto Sans Thai Looped', 'Mali', sans-serif;
+    color: #5B3A52;
+    background-color: #FFF5F8;
+    line-height: 1.65;
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.65;
+    background-image: radial-gradient(#FFEBF2 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Mali', 'Noto Sans Thai Looped', sans-serif;
+    line-height: 1.4;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #C82B67;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Washi Tape Decoration */
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 90px;
+  height: 22px;
+  background-color: rgba(255, 184, 209, 0.75);
+  border-left: 2px dashed rgba(255, 255, 255, 0.8);
+  border-right: 2px dashed rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 5px rgba(91, 58, 82, 0.08);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.washi-tape-blue::before {
+  background-color: rgba(168, 212, 247, 0.75);
+}
+
+.washi-tape-yellow::before {
+  background-color: rgba(255, 241, 184, 0.85);
+}
+
+.washi-tape-lavender::before {
+  background-color: rgba(206, 184, 255, 0.75);
+}
+
+/* Cute Pastel Patterns */
+.bg-polka-pink {
+  background-color: #FFF5F8;
+  background-image: radial-gradient(#FFD6E5 2px, transparent 2px);
+  background-size: 28px 28px;
+}
+
+.bg-stripes-pastel {
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFF5F8,
+    #FFF5F8 15px,
+    #FFEBF2 15px,
+    #FFEBF2 30px
+  );
+}
+
+/* Custom Soft Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF5F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFB8D1;
+  border-radius: 9999px;
+  border: 2px solid #FFF5F8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C82B67;
+}
+
+@keyframes mascotMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-mascot-menu-in {
+  animation: mascotMenuIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Accessibility: Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
